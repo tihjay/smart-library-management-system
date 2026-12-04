@@ -18,6 +18,8 @@ const books_service_1 = require("./books.service");
 const jwt_auth_guard_1 = require("../auth/jwt-auth.guard");
 const roles_guard_1 = require("../auth/roles.guard");
 const roles_decorator_1 = require("../auth/roles.decorator");
+const create_book_dto_1 = require("./dto/create-book.dto");
+const update_book_dto_1 = require("./dto/update-book.dto");
 let BooksController = class BooksController {
     constructor(booksService) {
         this.booksService = booksService;
@@ -29,13 +31,13 @@ let BooksController = class BooksController {
         return this.booksService.findAll(genreId, search, Number(page), Number(limit));
     }
     findOne(id) {
-        return this.booksService.findOne(+id);
+        return this.booksService.findOne(id);
     }
     update(id, updateBookDto) {
-        return this.booksService.update(+id, updateBookDto);
+        return this.booksService.update(id, updateBookDto);
     }
     remove(id) {
-        return this.booksService.remove(+id);
+        return this.booksService.remove(id);
     }
 };
 exports.BooksController = BooksController;
@@ -45,7 +47,7 @@ __decorate([
     (0, roles_decorator_1.Roles)('LIBRARIAN'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [create_book_dto_1.CreateBookDto]),
     __metadata("design:returntype", void 0)
 ], BooksController.prototype, "create", null);
 __decorate([
@@ -72,7 +74,7 @@ __decorate([
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:paramtypes", [String, update_book_dto_1.UpdateBookDto]),
     __metadata("design:returntype", void 0)
 ], BooksController.prototype, "update", null);
 __decorate([

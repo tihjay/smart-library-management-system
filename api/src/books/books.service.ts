@@ -1,9 +1,14 @@
 import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class BooksService {
+  constructor(private prisma: PrismaService) {}
+
   create(createBookDto: any) {
-    return createBookDto;
+    return this.prisma.book.create({
+      data: createBookDto,
+    });
   }
 
   async findAll(
@@ -13,10 +18,6 @@ export class BooksService {
     limit = 10,
   ) {
     const where: any = {};
-
-    if (genreId) {
-      where.genreId = Number(genreId);
-    }
 
     if (search) {
       where.OR = [
@@ -35,22 +36,41 @@ export class BooksService {
       ];
     }
 
-    return {
+    return this.prisma.book.findMany({
       where,
       skip: (page - 1) * limit,
       take: limit,
-    };
+
+      include: {
+        reviews: true,
+      },
+    });
   }
 
-  findOne(id: number) {
-    return { id };
+  findOne(id: string) {
+    return this.prisma.book.findUnique({
+      where: { id },
+
+      include: {
+        reviews: {
+          include: {
+            user: true,
+          },
+        },
+      },
+    });
   }
 
-  update(id: number, updateBookDto: any) {
-    return { id, ...updateBookDto };
+  update(id: string, updateBookDto: any) {
+    return this.prisma.book.update({
+      where: { id },
+      data: updateBookDto,
+    });
   }
 
-  remove(id: number) {
-    return { id };
+  remove(id: string) {
+    return this.prisma.book.delete({
+      where: { id },
+    });
   }
 }

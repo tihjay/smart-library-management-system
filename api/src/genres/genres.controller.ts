@@ -2,20 +2,26 @@ import {
   Controller,
   Get,
   Post,
-  Body,
   Patch,
-  Param,
   Delete,
+  Body,
+  Param,
+  ParseIntPipe,
 } from '@nestjs/common';
+
 import { GenresService } from './genres.service';
+import { CreateGenreDto } from './dto/create-genre.dto';
+import { UpdateGenreDto } from './dto/update-genre.dto';
 
 @Controller('genres')
 export class GenresController {
-  constructor(private readonly genresService: GenresService) {}
+  constructor(
+    private readonly genresService: GenresService,
+  ) {}
 
   @Post()
-  create(@Body() createGenreDto: any) {
-    return this.genresService.create(createGenreDto);
+  create(@Body() dto: CreateGenreDto) {
+    return this.genresService.create(dto);
   }
 
   @Get()
@@ -24,20 +30,20 @@ export class GenresController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.genresService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.genresService.findOne(id);
   }
 
   @Patch(':id')
   update(
-    @Param('id') id: string,
-    @Body() updateGenreDto: any,
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateGenreDto,
   ) {
-    return this.genresService.update(+id, updateGenreDto);
+    return this.genresService.update(id, dto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.genresService.remove(+id);
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.genresService.remove(id);
   }
 }

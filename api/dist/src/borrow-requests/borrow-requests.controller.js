@@ -16,6 +16,7 @@ exports.BorrowRequestsController = void 0;
 const common_1 = require("@nestjs/common");
 const borrow_requests_service_1 = require("./borrow-requests.service");
 const create_borrow_request_dto_1 = require("./dto/create-borrow-request.dto");
+const roles_guard_1 = require("../auth/roles.guard");
 let BorrowRequestsController = class BorrowRequestsController {
     constructor(borrowRequestsService) {
         this.borrowRequestsService = borrowRequestsService;
@@ -41,12 +42,14 @@ __decorate([
 ], BorrowRequestsController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(),
+    (0, common_1.UseGuards)(roles_guard_1.RolesGuard),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], BorrowRequestsController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Patch)(':id'),
+    (0, common_1.UseGuards)(roles_guard_1.RolesGuard),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)('status')),
     __metadata("design:type", Function),

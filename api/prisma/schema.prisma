@@ -21,61 +21,80 @@ enum BookingStatus {
 }
 
 model User {
-  id             String          @id @default(cuid())
-  email          String          @unique
-  password       String
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
 
   borrowRequests BorrowRequest[]
   bookings       Booking[]
+  reviews        Review[]
 }
 
 model Book {
-  id             String          @id @default(cuid())
-  title          String
-  author         String
+  id     String @id @default(cuid())
+  title  String
+  author String
 
   borrowRequests BorrowRequest[]
+  reviews        Review[]
 }
 
 model BorrowRequest {
-  id          String       @id @default(cuid())
+  id String @id @default(cuid())
 
-  userId      String
-  bookId      String
+  userId String
+  bookId String
 
-  status      BorrowStatus @default(PENDING)
+  status BorrowStatus @default(PENDING)
 
-  requestedAt DateTime     @default(now())
+  requestedAt DateTime  @default(now())
   approvedAt  DateTime?
 
-  dueDate     DateTime?
-  returnedAt  DateTime?
+  dueDate    DateTime?
+  returnedAt DateTime?
 
-  fineAmount  Float        @default(0)
+  fineAmount Float @default(0)
 
-  user        User @relation(fields: [userId], references: [id])
-  book        Book @relation(fields: [bookId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
 }
 
 model Space {
-  id        String    @id @default(cuid())
-  name      String
-  capacity  Int
+  id       String @id @default(cuid())
+  name     String
+  capacity Int
 
-  bookings  Booking[]
+  bookings Booking[]
 }
 
 model Booking {
-  id        String        @id @default(cuid())
+  id String @id @default(cuid())
 
-  userId    String
-  spaceId   String
+  userId  String
+  spaceId String
 
   startTime DateTime
   endTime   DateTime
 
-  status    BookingStatus @default(ACTIVE)
+  status BookingStatus @default(ACTIVE)
 
-  user      User  @relation(fields: [userId], references: [id])
-  space     Space @relation(fields: [spaceId], references: [id])
+  user  User  @relation(fields: [userId], references: [id])
+  space Space @relation(fields: [spaceId], references: [id])
+}
+
+model Review {
+  id String @id @default(cuid())
+
+  rating  Int
+  comment String?
+
+  userId String
+  bookId String
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+
+  @@unique([userId, bookId])
 }

@@ -5,11 +5,11 @@ export declare class BookingsService {
     constructor(prisma: PrismaService);
     create(userId: string, dto: CreateBookingDto): Promise<{
         id: string;
+        startTime: Date;
+        endTime: Date;
         status: import(".prisma/client").$Enums.BookingStatus;
         userId: string;
         spaceId: string;
-        startTime: Date;
-        endTime: Date;
     }>;
     findAll(): Promise<({
         user: {
@@ -24,10 +24,10 @@ export declare class BookingsService {
         };
     } & {
         id: string;
+        startTime: Date;
+        endTime: Date;
         status: import(".prisma/client").$Enums.BookingStatus;
         userId: string;
         spaceId: string;
-        startTime: Date;
-        endTime: Date;
     })[]>;
 }

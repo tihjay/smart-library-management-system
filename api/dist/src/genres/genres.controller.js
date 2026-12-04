@@ -15,24 +15,26 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.GenresController = void 0;
 const common_1 = require("@nestjs/common");
 const genres_service_1 = require("./genres.service");
+const create_genre_dto_1 = require("./dto/create-genre.dto");
+const update_genre_dto_1 = require("./dto/update-genre.dto");
 let GenresController = class GenresController {
     constructor(genresService) {
         this.genresService = genresService;
     }
-    create(createGenreDto) {
-        return this.genresService.create(createGenreDto);
+    create(dto) {
+        return this.genresService.create(dto);
     }
     findAll() {
         return this.genresService.findAll();
     }
     findOne(id) {
-        return this.genresService.findOne(+id);
+        return this.genresService.findOne(id);
     }
-    update(id, updateGenreDto) {
-        return this.genresService.update(+id, updateGenreDto);
+    update(id, dto) {
+        return this.genresService.update(id, dto);
     }
     remove(id) {
-        return this.genresService.remove(+id);
+        return this.genresService.remove(id);
     }
 };
 exports.GenresController = GenresController;
@@ -40,7 +42,7 @@ __decorate([
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [create_genre_dto_1.CreateGenreDto]),
     __metadata("design:returntype", void 0)
 ], GenresController.prototype, "create", null);
 __decorate([
@@ -51,24 +53,24 @@ __decorate([
 ], GenresController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Number]),
     __metadata("design:returntype", void 0)
 ], GenresController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Patch)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:paramtypes", [Number, update_genre_dto_1.UpdateGenreDto]),
     __metadata("design:returntype", void 0)
 ], GenresController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Number]),
     __metadata("design:returntype", void 0)
 ], GenresController.prototype, "remove", null);
 exports.GenresController = GenresController = __decorate([

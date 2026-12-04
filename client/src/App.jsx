@@ -3,6 +3,8 @@ import { ReadingListProvider } from "./context/ReadingListContext";
 
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import BooksPage from "./pages/BooksPage";
+import BookDetailPage from "./pages/BookDetailPage";
 import SpaceBookingPage from "./pages/SpaceBookingPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -11,6 +13,9 @@ function App() {
     <ReadingListProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<BooksPage />} />
+          <Route path="/books/:id" element={<BookDetailPage />} />
+
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
 

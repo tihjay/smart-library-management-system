@@ -7,12 +7,12 @@ export declare class BorrowRequestsController {
     create(req: any, dto: CreateBorrowRequestDto): Promise<{
         id: string;
         status: import(".prisma/client").$Enums.BorrowStatus;
+        userId: string;
         requestedAt: Date;
         approvedAt: Date | null;
         dueDate: Date | null;
         returnedAt: Date | null;
         fineAmount: number;
-        userId: string;
         bookId: string;
     }>;
     findAll(): Promise<({
@@ -29,23 +29,23 @@ export declare class BorrowRequestsController {
     } & {
         id: string;
         status: import(".prisma/client").$Enums.BorrowStatus;
+        userId: string;
         requestedAt: Date;
         approvedAt: Date | null;
         dueDate: Date | null;
         returnedAt: Date | null;
         fineAmount: number;
-        userId: string;
         bookId: string;
     })[]>;
     updateStatus(id: string, status: BorrowStatus): Promise<{
         id: string;
         status: import(".prisma/client").$Enums.BorrowStatus;
+        userId: string;
         requestedAt: Date;
         approvedAt: Date | null;
         dueDate: Date | null;
         returnedAt: Date | null;
         fineAmount: number;
-        userId: string;
         bookId: string;
     }>;
 }
