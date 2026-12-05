@@ -4,16 +4,29 @@ import {
   Get,
   Param,
   Post,
+  Req,
+  UseGuards,
 } from '@nestjs/common';
 import { ReviewsService } from './reviews.service';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { CreateReviewDto } from './dto/create-review.dto';
 
 @Controller('reviews')
 export class ReviewsController {
-  constructor(private readonly reviewsService: ReviewsService) {}
+  constructor(
+    private readonly reviewsService: ReviewsService,
+  ) {}
 
   @Post()
-  create(@Body() body: any) {
-    return this.reviewsService.create(body);
+  @UseGuards(JwtAuthGuard)
+  create(
+    @Body() body: Omit<CreateReviewDto, 'userId'>,
+    @Req() request: any,
+  ) {
+    return this.reviewsService.create({
+      ...body,
+      userId: request.user.id,
+    });
   }
 
   @Get()

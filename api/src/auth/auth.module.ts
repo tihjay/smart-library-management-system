@@ -6,6 +6,7 @@ import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { JwtStrategy } from './jwt.strategy';
 import { RolesGuard } from './roles.guard';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { RolesGuard } from './roles.guard';
     AuthService,
     JwtStrategy,
     RolesGuard,
+    PrismaService,
   ],
   exports: [
     AuthService,

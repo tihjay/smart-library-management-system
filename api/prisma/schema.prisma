@@ -7,6 +7,11 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Role {
+  PATRON
+  LIBRARIAN
+}
+
 enum BorrowStatus {
   PENDING
   APPROVED
@@ -24,16 +29,29 @@ model User {
   id       String @id @default(cuid())
   email    String @unique
   password String
+  role     Role   @default(PATRON)
 
   borrowRequests BorrowRequest[]
   bookings       Booking[]
   reviews        Review[]
 }
 
+model Genre {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  books Book[]
+}
+
 model Book {
-  id     String @id @default(cuid())
-  title  String
-  author String
+  id          String @id @default(cuid())
+  title       String
+  author      String
+  isbn        String @unique
+  totalCopies Int    @default(1)
+
+  genreId Int
+  genre   Genre @relation(fields: [genreId], references: [id])
 
   borrowRequests BorrowRequest[]
   reviews        Review[]
